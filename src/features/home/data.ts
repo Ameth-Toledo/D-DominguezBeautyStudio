@@ -4,6 +4,7 @@ import { Brush, Droplets, Scissors, Sparkles } from 'lucide-react'
 export const services = [
   {
     id: 'alaciados',
+    image: '/assets/gallery/g1.webp',
     number: '01',
     title: 'Alaciados',
     text: 'Cabello liso, brillante y manejable, con un resultado que se siente como seda.',
@@ -14,6 +15,7 @@ export const services = [
   },
   {
     id: 'tratamientos',
+    image: '/assets/gallery/g2.webp',
     number: '02',
     title: 'Tratamientos',
     text: 'Hidratación y nutrición profunda para devolverle vida, fuerza y brillo a tu cabello.',
@@ -24,6 +26,7 @@ export const services = [
   },
   {
     id: 'maquillaje',
+    image: '/assets/gallery/g3.webp',
     number: '03',
     title: 'Maquillaje',
     text: 'Un look pensado para ti, para cada evento y cada momento en que quieras lucir increíble.',
@@ -34,6 +37,7 @@ export const services = [
   },
   {
     id: 'peinados',
+    image: '/assets/gallery/g4.webp',
     number: '04',
     title: 'Peinados',
     text: 'Ondas, recogidos y acabados elegantes que resaltan tu estilo natural.',

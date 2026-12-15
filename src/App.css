@@ -10,8 +10,12 @@
   --animate-rise: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-cue: cue 2s ease-in-out infinite;
   --animate-marquee: marquee 32s linear infinite;
+  --animate-shimmer: shimmer 5s linear infinite;
   --animate-spin-slow: spin 28s linear infinite;
 
+  @keyframes shimmer {
+    to { background-position: -200% 0; }
+  }
   @keyframes marquee {
     to { transform: translateX(-50%); }
   }
@@ -27,6 +31,7 @@
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--color-primary);
   font-family: "Google Sans Flex", sans-serif;
   margin: 0;
@@ -44,11 +49,6 @@ body {
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
-
-/* Servicios: con animación, los paneles se apilan sobre la misma pantalla */
-.service-panel { min-height: 100svh; }
-.stack-on { height: 100svh; position: relative; overflow: hidden; background: #1a0613; }
-.stack-on .service-panel { position: absolute; inset: 0; will-change: transform; }
 
 /* Galería: con animación, el carrusel se mueve con el scroll */
 .gallery-viewport { overflow-x: auto; scrollbar-width: none; }

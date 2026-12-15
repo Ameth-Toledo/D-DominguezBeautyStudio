@@ -9,6 +9,7 @@ import Process from './features/home/components/Process'
 import Gallery from './features/home/components/Gallery'
 import About from './features/home/components/About'
 import Contact from './features/home/components/Contact'
+import WhatsAppButton from './features/home/components/WhatsAppButton'
 import { gsap, ScrollTrigger, useGSAP } from './shared/lib/gsap'
 import { initSmoothScroll } from './shared/lib/smoothScroll'
 
@@ -50,6 +51,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   )
 }
