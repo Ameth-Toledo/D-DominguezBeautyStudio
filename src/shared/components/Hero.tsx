@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { gsap, NO_REDUCED_MOTION, useGSAP } from '../lib/gsap'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
 // Dos versiones del video: vertical (celular) y horizontal (escritorio)
@@ -11,13 +12,27 @@ function Hero() {
   const [videoFailed, setVideoFailed] = useState(false)
   const isPortrait = useMediaQuery('(orientation: portrait)')
   const video = isPortrait ? VIDEOS.mobile : VIDEOS.desktop
+  const root = useRef<HTMLElement>(null)
+
+  // Al bajar, el contenido se aleja y el video se acerca
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(NO_REDUCED_MOTION, () => {
+        const scrollTrigger = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
+        gsap.to('.hero-content', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger })
+        gsap.to('.hero-video', { scale: 1.25, ease: 'none', scrollTrigger })
+      })
+    },
+    { scope: root },
+  )
 
   return (
-    <section className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-primary px-6 pt-14 text-center">
+    <section ref={root} className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-primary px-6 pt-14 text-center">
       {/* Video de fondo (si falla la carga, se queda el fondo de color) */}
       {!videoFailed && (
         <video
-          className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden"
+          className="hero-video absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden"
           key={video.src}
           src={video.src}
           poster={video.poster}
@@ -34,11 +49,11 @@ function Hero() {
       {/* Degradado para que el texto se lea sobre cualquier video */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/30 via-black/20 to-black/50" />
 
-      <div className="max-w-4xl">
+      <div className="hero-content max-w-4xl">
         <p className="animate-rise mb-6 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[11px] font-medium tracking-[0.25em] text-white/90 uppercase backdrop-blur-md motion-reduce:animate-none">
           Beauty Studio
         </p>
-        <h1 className="animate-rise text-5xl leading-[1.05] font-semibold tracking-tight text-white [animation-delay:150ms] sm:text-7xl lg:text-8xl motion-reduce:animate-none">
+        <h1 className="animate-rise text-5xl leading-[1.05] font-semibold drop-shadow-[0_2px_14px_rgb(0_0_0/0.3)] tracking-tight text-white [animation-delay:150ms] sm:text-7xl lg:text-8xl motion-reduce:animate-none">
           Alaciados que se sienten como{' '}
           <em className="font-serif text-[1.12em] font-semibold text-primary italic">seda.</em>
         </h1>

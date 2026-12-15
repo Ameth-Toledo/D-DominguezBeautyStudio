@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ChevronRight, Menu, X } from 'lucide-react'
+import { getLenis } from '../lib/smoothScroll'
 
 const links = [
   { label: 'Servicios', href: '#servicios' },
@@ -29,11 +30,13 @@ function Header() {
     }
 
     document.body.style.overflow = 'hidden'
+    getLenis()?.stop()
     window.addEventListener('keydown', onKeyDown)
     desktop.addEventListener('change', onResize)
 
     return () => {
       document.body.style.overflow = ''
+      getLenis()?.start()
       window.removeEventListener('keydown', onKeyDown)
       desktop.removeEventListener('change', onResize)
     }
@@ -51,19 +54,16 @@ function Header() {
       />
 
       <header className="fixed inset-x-0 top-3 z-50 px-3">
-        <div className="relative mx-auto max-w-3xl">
+        <div className="relative mx-auto max-w-6xl">
           <nav
             aria-label="Principal"
-            className={`flex h-12 items-center justify-between rounded-full pr-2 pl-1.5 ${glass}`}
+            className={`flex h-14 items-center justify-between rounded-2xl pr-2.5 pl-1.5 ${glass}`}
           >
-            <a href="#" onClick={close} aria-label="Inicio" className="flex items-center">
-              {/* El logo completo es muy detallado: en pequeño se muestra solo el monograma CD */}
-              <span
-                role="img"
-                aria-label="D' Domínguez Beauty Studio"
-                className="h-10 w-10 rounded-full ring-1 ring-[#b76e79]/60"
-                style={{ backgroundImage: 'url(/assets/logo.webp)', backgroundSize: '190%', backgroundPosition: '50% 50%' }}
-              />
+            <a href="#" onClick={close} aria-label="D' Domínguez Beauty Studio, inicio" className="flex items-center gap-3">
+              <img src="/assets/logo.webp" alt="" className="h-12 w-12 rounded-full object-cover" />
+              <span className="text-base font-semibold tracking-tight text-neutral-900">
+                D' Domínguez<span className="hidden font-normal text-secondary sm:inline"> Beauty Studio</span>
+              </span>
             </a>
 
             <ul className="hidden items-center gap-9 text-xs font-medium text-neutral-900/80 md:flex">
@@ -80,7 +80,7 @@ function Header() {
               <a
                 href="#contacto"
                 onClick={close}
-                className="rounded-full bg-secondary px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-85"
+                className="rounded-xl bg-secondary px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-85"
               >
                 Reservar
               </a>
@@ -110,7 +110,7 @@ function Header() {
           {/* Hoja de vidrio que cae debajo de la cápsula (solo móvil) */}
           <div
             id="mobile-menu"
-            className={`absolute inset-x-0 top-full mt-2 origin-top rounded-3xl px-6 py-3 transition-all duration-300 ease-out md:hidden ${glass} ${
+            className={`absolute inset-x-0 top-full mt-2 origin-top rounded-2xl px-6 py-3 transition-all duration-300 ease-out md:hidden ${glass} ${
               isOpen ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2 scale-95 opacity-0'
             }`}
           >

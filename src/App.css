@@ -4,9 +4,17 @@
 @theme {
   --color-primary: #DDB5BD;
   --color-secondary: #A3316F;
+  --color-plum: #2a0a1d;
+  --color-cream: #fbf3f5;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --animate-rise: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-cue: cue 2s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(24px); }
@@ -32,3 +40,16 @@ body {
     "GRAD" 0,
     "ROND" 0;
 }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Servicios: con animación, los paneles se apilan sobre la misma pantalla */
+.service-panel { min-height: 100svh; }
+.stack-on { height: 100svh; position: relative; overflow: hidden; background: #1a0613; }
+.stack-on .service-panel { position: absolute; inset: 0; will-change: transform; }
+
+/* Galería: con animación, el carrusel se mueve con el scroll */
+.gallery-viewport { overflow-x: auto; scrollbar-width: none; }
+.gallery-on .gallery-viewport { overflow: hidden; }
