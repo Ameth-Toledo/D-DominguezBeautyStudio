@@ -1,9 +1,9 @@
 import { useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { gsap, NO_REDUCED_MOTION, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { createHairLock } from '../lib/hairLock'
 
-const words = ['Alaciados', 'que', 'se', 'sienten', 'como']
+const lines = [['Alaciados'], ['que', 'se', 'sienten'], ['como']]
 
 function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -106,42 +106,51 @@ function Hero() {
       <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full" />
 
       <div className="hero-content mx-auto w-full max-w-6xl">
-        <div className="max-w-2xl text-left">
+        <div className="max-w-4xl text-left">
           <h1
             aria-label="Alaciados que se sienten como seda."
-            className="text-[2.9rem] leading-[1.02] font-semibold tracking-tight text-plum sm:text-7xl lg:text-[5.5rem]"
+            className="text-[2.55rem] leading-[1.02] min-[360px]:text-[3.1rem] font-semibold tracking-tight text-plum sm:text-8xl lg:text-[5.5rem] xl:text-[6.6rem]"
           >
-            {words.map((word) => (
-              <span key={word}>
-                <span aria-hidden="true" className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
-                  <span className="hero-word inline-block">{word}</span>
-                </span>{' '}
+            {lines.map((line, i) => (
+              <span key={i} className="block">
+                {line.map((word) => (
+                  <span key={word}>
+                    <span aria-hidden="true" className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
+                      <span className="hero-word inline-block">{word}</span>
+                    </span>{' '}
+                  </span>
+                ))}
+                {i === lines.length - 1 && (
+                  <span aria-hidden="true" className="-mb-[0.14em] inline-block overflow-hidden pr-[0.08em] pb-[0.2em] align-bottom">
+                    <em className="hero-word animate-shimmer inline-block bg-linear-to-r from-secondary via-[#d9609d] to-secondary bg-[length:200%_100%] bg-clip-text font-serif text-[1.22em] leading-[0.9] font-semibold text-transparent italic motion-reduce:animate-none">
+                      seda.
+                    </em>
+                  </span>
+                )}
               </span>
             ))}
-            <span aria-hidden="true" className="-mb-[0.14em] inline-block overflow-hidden pr-[0.08em] pb-[0.14em] align-bottom">
-              <em className="hero-word animate-shimmer inline-block bg-linear-to-r from-secondary via-[#d9609d] to-secondary bg-[length:200%_100%] bg-clip-text font-serif text-[1.12em] font-semibold text-transparent italic motion-reduce:animate-none">
-                seda.
-              </em>
-            </span>
           </h1>
 
-          <p className="hero-sub mt-6 max-w-md text-base text-plum/75 sm:text-lg">
-            Cabello liso, brillante y sano, con un cuidado pensado en cada detalle.
+          <p className="hero-sub mt-7 max-w-md text-xl font-medium text-plum/90 sm:text-2xl">
+            Cabello liso, brillante y sano.
           </p>
 
           <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row">
             <a
               href="#contacto"
-              className="hero-btn group flex items-center gap-2 rounded-full bg-secondary px-8 py-3.5 text-sm font-medium text-white shadow-lg shadow-secondary/40 transition-[scale,box-shadow] hover:scale-105 hover:shadow-secondary/60"
+              className="hero-btn group inline-flex h-14 items-center gap-5 rounded-full bg-secondary pr-2 pl-8 text-base font-medium text-white shadow-xl shadow-secondary/40 transition-[scale,box-shadow] hover:scale-[1.03] hover:shadow-secondary/60"
             >
               Agenda tu cita
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-secondary">
+                <ArrowRight size={18} className="-rotate-45 transition-transform duration-300 group-hover:rotate-0" aria-hidden="true" />
+              </span>
             </a>
-            <a
-              href="#servicios"
-              className="hero-btn rounded-full border border-plum/30 bg-white/40 px-8 py-3.5 text-sm font-medium text-plum backdrop-blur-md transition-[background-color] hover:bg-white/70"
-            >
-              Ver servicios
+            <a href="#servicios" className="hero-btn group inline-flex h-14 items-center gap-2 px-3 text-base font-medium text-plum">
+              <span className="relative">
+                Ver servicios
+                <span className="absolute inset-x-0 -bottom-1 h-px origin-left bg-plum/50 transition-transform duration-300 group-hover:scale-x-0" />
+              </span>
+              <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-1" aria-hidden="true" />
             </a>
           </div>
         </div>
