@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://d-dominguez-beauty-studio.vercel.app/sitemap.xml
