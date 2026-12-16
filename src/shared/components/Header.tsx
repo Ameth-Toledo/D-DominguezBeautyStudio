@@ -59,9 +59,9 @@ function Header() {
             aria-label="Principal"
             className={`flex h-14 items-center justify-between rounded-2xl pr-2.5 pl-1.5 ${glass}`}
           >
-            <a href="#" onClick={close} aria-label="D' Domínguez Beauty Studio, inicio" className="flex items-center gap-3">
-              <img src="/assets/logo.webp" alt="" className="h-12 w-12 rounded-full object-cover" />
-              <span className="text-base font-semibold tracking-tight text-neutral-900">
+            <a href="#" onClick={close} aria-label="D' Domínguez Beauty Studio, inicio" className="flex items-center gap-2.5 sm:gap-3">
+              <img src="/assets/logo.webp" alt="" className="h-11 w-11 shrink-0 sm:h-12 sm:w-12 rounded-full object-cover" />
+              <span className="text-[15px] font-semibold whitespace-nowrap sm:text-base tracking-tight text-neutral-900">
                 D' Domínguez<span className="hidden font-normal text-secondary sm:inline"> Beauty Studio</span>
               </span>
             </a>

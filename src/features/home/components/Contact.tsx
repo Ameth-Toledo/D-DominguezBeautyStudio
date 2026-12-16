@@ -102,7 +102,7 @@ function Contact() {
           <button
             data-fade
             type="submit"
-            className="group mt-10 inline-flex h-16 items-center gap-3 rounded-full bg-[#25D366] px-9 text-lg font-semibold text-[#06361a] shadow-2xl shadow-black/30 transition-[scale,filter] hover:scale-105 hover:brightness-105"
+            className="group mt-10 inline-flex h-16 items-center gap-3 rounded-full bg-[#25D366] px-7 text-base whitespace-nowrap sm:px-9 sm:text-lg font-semibold text-[#06361a] shadow-2xl shadow-black/30 transition-[scale,filter] hover:scale-105 hover:brightness-105"
           >
             <FaWhatsapp size={24} aria-hidden="true" />
             Enviar por WhatsApp
