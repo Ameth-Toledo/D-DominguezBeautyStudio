@@ -1,4 +1,4 @@
-import { Brush, Droplets, Scissors, Sparkles } from 'lucide-react'
+import { Brush, Droplets, HeartHandshake, MessageCircleHeart, ScanSearch, Scissors, Sparkles } from 'lucide-react'
 
 // Textos de ejemplo: edítalos con los servicios reales del salón.
 export const services = [
@@ -49,10 +49,10 @@ export const services = [
 ] as const
 
 export const steps = [
-  { number: '01', title: 'Consulta', text: 'Platicamos de lo que buscas y revisamos tu cabello.' },
-  { number: '02', title: 'Diagnóstico', text: 'Elegimos la técnica y los productos ideales para ti.' },
-  { number: '03', title: 'Tu servicio', text: 'Te consentimos mientras trabajamos en tu transformación.' },
-  { number: '04', title: 'Cuidado en casa', text: 'Te damos recomendaciones para conservar el resultado.' },
+  { number: '01', icon: MessageCircleHeart, title: 'Consulta', text: 'Platicamos de lo que buscas y revisamos tu cabello.' },
+  { number: '02', icon: ScanSearch, title: 'Diagnóstico', text: 'Elegimos la técnica y los productos ideales para ti.' },
+  { number: '03', icon: Sparkles, title: 'Tu servicio', text: 'Te consentimos mientras trabajamos en tu transformación.' },
+  { number: '04', icon: HeartHandshake, title: 'Cuidado en casa', text: 'Te damos recomendaciones para conservar el resultado.' },
 ]
 
 export const gallery = [
